@@ -211,6 +211,7 @@ def paint(ref, flow, seed, passes, stars=(), paints=56, budget_chars=96_000, sta
 GROUND_PAINTS = (30, 19, 13)  # colours per pass: with a base and the stars, the 64 paths a still ground allows
 GROUND_SCALE = 256 / W        # a still ground's viewBox is at most 256 wide
 POINTS = .9                   # its stroke widths are in screen points: about a 1440-point-wide window
+GROUND_CHARS = 95_000         # the app refuses a backdrop over 100,000 characters (Windows enforces it)
 
 
 def still_ground(ref, strokes, kept, stars, star_color, seed):
@@ -218,9 +219,18 @@ def still_ground(ref, strokes, kept, stars, star_color, seed):
     draws itself with no mod code running, so it is there before a session's first prompt too."""
     num = re.compile(r'-?\d+(?:\.\d+)?')
     scale = lambda d: num.sub(lambda m: f'{float(m.group()) * GROUND_SCALE:.1f}'.removesuffix('.0'), d)
+    keep = 1.0
+    while True:
+        ground = _ground(ref, strokes, kept, stars, star_color, seed, scale, keep)
+        if len(json.dumps(ground, separators=(',', ':'))) <= GROUND_CHARS:
+            return ground
+        keep *= .92  # thin the finer passes evenly until it fits
+
+
+def _ground(ref, strokes, kept, stars, star_color, seed, scale, keep):
     paths = [{'d': f'M0 0H256V160H0Z', 'color': hexc(tuple(sum(ref(x, y)[i] for x in range(100, W, 200) for y in range(62, H, 125)) / 64 for i in range(3)))}]
     for pi, k in enumerate(GROUND_PAINTS):
-        mine = [strokes[i] for i in sorted(kept) if strokes[i][0] == pi]
+        mine = [strokes[i] for i in sorted(kept) if strokes[i][0] == pi and (pi == 0 or (i * 2654435761) % 1000 < keep * 1000)]
         if not mine:
             continue
         cents = palette([c for _, c, _, _ in mine], k, seed + pi)
