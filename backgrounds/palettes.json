@@ -1,0 +1,452 @@
+{
+ "alpine-dawn": {
+  "surface-0": "#190e17",
+  "surface-1": "#21121e",
+  "surface-2": "#291726",
+  "surface-3": "#311b2d",
+  "text-primary": "#f5eff4",
+  "text-secondary": "#d9c9d6",
+  "text-muted": "#b9a2b5",
+  "accent": "#da7f97"
+ },
+ "andromeda": {
+  "surface-0": "#101116",
+  "surface-1": "#15171e",
+  "surface-2": "#1b1d25",
+  "surface-3": "#20222d",
+  "text-primary": "#eff0f5",
+  "text-secondary": "#c9ccd9",
+  "text-muted": "#a2a6b9",
+  "accent": "#8195da"
+ },
+ "arctic-tundra": {
+  "surface-0": "#0b171b",
+  "surface-1": "#0f1f24",
+  "surface-2": "#12272d",
+  "surface-3": "#162f36",
+  "text-primary": "#eff4f5",
+  "text-secondary": "#c9d5d9",
+  "text-muted": "#a2b3b9",
+  "accent": "#42f5b8"
+ },
+ "aurora-veil": {
+  "surface-0": "#0b171b",
+  "surface-1": "#0f1f24",
+  "surface-2": "#12272d",
+  "surface-3": "#162f36",
+  "text-primary": "#eff4f5",
+  "text-secondary": "#c9d6d9",
+  "text-muted": "#a2b4b9",
+  "accent": "#44f8c5"
+ },
+ "autumn-hills": {
+  "surface-0": "#1b100b",
+  "surface-1": "#24150f",
+  "surface-2": "#2d1a12",
+  "surface-3": "#362016",
+  "text-primary": "#f5f1ef",
+  "text-secondary": "#d9cec9",
+  "text-muted": "#b9a9a2",
+  "accent": "#e59134"
+ },
+ "bioluminescence": {
+  "surface-0": "#0b1b1b",
+  "surface-1": "#0f2424",
+  "surface-2": "#122d2d",
+  "surface-3": "#163636",
+  "text-primary": "#eff5f5",
+  "text-secondary": "#c9d9d9",
+  "text-muted": "#a2b9b9",
+  "accent": "#32e7de"
+ },
+ "canyon-dusk": {
+  "surface-0": "#1b0d0b",
+  "surface-1": "#24120f",
+  "surface-2": "#2d1612",
+  "surface-3": "#361b16",
+  "text-primary": "#f5f0ef",
+  "text-secondary": "#d9cbc9",
+  "text-muted": "#b9a5a2",
+  "accent": "#dc8b68"
+ },
+ "cherry-blossom": {
+  "surface-0": "#1b0b12",
+  "surface-1": "#240f19",
+  "surface-2": "#2d121f",
+  "surface-3": "#361625",
+  "text-primary": "#f5eff2",
+  "text-secondary": "#d9c9d0",
+  "text-muted": "#b9a2ac",
+  "accent": "#cb4d80"
+ },
+ "cotton-candy": {
+  "surface-0": "#100d19",
+  "surface-1": "#151122",
+  "surface-2": "#1a152a",
+  "surface-3": "#201a33",
+  "text-primary": "#f1eff5",
+  "text-secondary": "#cdc9d9",
+  "text-muted": "#a7a2b9",
+  "accent": "#80a5da"
+ },
+ "crimson-veil": {
+  "surface-0": "#1b0b0b",
+  "surface-1": "#240f0f",
+  "surface-2": "#2d1212",
+  "surface-3": "#361616",
+  "text-primary": "#f5efef",
+  "text-secondary": "#d9c9c9",
+  "text-muted": "#b9a2a2",
+  "accent": "#ec4549"
+ },
+ "deep-field": {
+  "surface-0": "#131115",
+  "surface-1": "#19161d",
+  "surface-2": "#1f1c24",
+  "surface-3": "#25222b",
+  "text-primary": "#f1eff5",
+  "text-secondary": "#cfc9d9",
+  "text-muted": "#aaa2b9",
+  "accent": "#c467d3"
+ },
+ "desert-dunes": {
+  "surface-0": "#1b0d0b",
+  "surface-1": "#24120f",
+  "surface-2": "#2d1612",
+  "surface-3": "#361a16",
+  "text-primary": "#f5f0ef",
+  "text-secondary": "#d9cbc9",
+  "text-muted": "#b9a5a2",
+  "accent": "#f88863"
+ },
+ "eclipse": {
+  "surface-0": "#190e0d",
+  "surface-1": "#211212",
+  "surface-2": "#2a1716",
+  "surface-3": "#321c1b",
+  "text-primary": "#f5efef",
+  "text-secondary": "#d9cac9",
+  "text-muted": "#b9a3a2",
+  "accent": "#e89873"
+ },
+ "emerald-cloud": {
+  "surface-0": "#0b1b18",
+  "surface-1": "#0f2420",
+  "surface-2": "#122d28",
+  "surface-3": "#163630",
+  "text-primary": "#eff5f4",
+  "text-secondary": "#c9d9d6",
+  "text-muted": "#a2b9b4",
+  "accent": "#46d3b5"
+ },
+ "forest-mist": {
+  "surface-0": "#101613",
+  "surface-1": "#151e1a",
+  "surface-2": "#1b2520",
+  "surface-3": "#202c27",
+  "text-primary": "#eff5f2",
+  "text-secondary": "#c9d9d2",
+  "text-muted": "#a2b9ae",
+  "accent": "#4dcb89"
+ },
+ "glacier-bay": {
+  "surface-0": "#0b121b",
+  "surface-1": "#0f1924",
+  "surface-2": "#121f2d",
+  "surface-3": "#162536",
+  "text-primary": "#eff2f5",
+  "text-secondary": "#c9d0d9",
+  "text-muted": "#a2acb9",
+  "accent": "#4d87cb"
+ },
+ "golden-dust": {
+  "surface-0": "#1b130b",
+  "surface-1": "#24190f",
+  "surface-2": "#2d2012",
+  "surface-3": "#362616",
+  "text-primary": "#f5f2ef",
+  "text-secondary": "#d9d1c9",
+  "text-muted": "#b9ada2",
+  "accent": "#faae58"
+ },
+ "golden-wheat": {
+  "surface-0": "#1b120b",
+  "surface-1": "#24180f",
+  "surface-2": "#2d1e12",
+  "surface-3": "#362416",
+  "text-primary": "#f5f2ef",
+  "text-secondary": "#d9d0c9",
+  "text-muted": "#b9aca2",
+  "accent": "#d7a65f"
+ },
+ "ice-nebula": {
+  "surface-0": "#0b151b",
+  "surface-1": "#0f1b24",
+  "surface-2": "#12222d",
+  "surface-3": "#162936",
+  "text-primary": "#eff3f5",
+  "text-secondary": "#c9d3d9",
+  "text-muted": "#a2afb9",
+  "accent": "#54bbf9"
+ },
+ "lake-reflection": {
+  "surface-0": "#130e19",
+  "surface-1": "#191221",
+  "surface-2": "#1f1729",
+  "surface-3": "#261b31",
+  "text-primary": "#f2eff5",
+  "text-secondary": "#d1c9d9",
+  "text-muted": "#ada2b9",
+  "accent": "#e18d79"
+ },
+ "lava-flow": {
+  "surface-0": "#1b120b",
+  "surface-1": "#24180f",
+  "surface-2": "#2d1e12",
+  "surface-3": "#362516",
+  "text-primary": "#f5f2ef",
+  "text-secondary": "#d9d0c9",
+  "text-muted": "#b9aca2",
+  "accent": "#fb611d"
+ },
+ "lavender-fields": {
+  "surface-0": "#120b1b",
+  "surface-1": "#180f24",
+  "surface-2": "#1e132d",
+  "surface-3": "#241636",
+  "text-primary": "#f2eff5",
+  "text-secondary": "#d0c9d9",
+  "text-muted": "#aca2b9",
+  "accent": "#8e53cd"
+ },
+ "milky-way": {
+  "surface-0": "#151113",
+  "surface-1": "#1d1619",
+  "surface-2": "#241c20",
+  "surface-3": "#2b2226",
+  "text-primary": "#f5eff2",
+  "text-secondary": "#d9c9d1",
+  "text-muted": "#b9a2ad",
+  "accent": "#d28b63"
+ },
+ "misty-pines": {
+  "surface-0": "#101615",
+  "surface-1": "#151e1b",
+  "surface-2": "#1b2522",
+  "surface-3": "#202c29",
+  "text-primary": "#eff5f4",
+  "text-secondary": "#c9d9d5",
+  "text-muted": "#a2b9b3",
+  "accent": "#4dcbb2"
+ },
+ "moonlit-sea": {
+  "surface-0": "#0d1019",
+  "surface-1": "#121521",
+  "surface-2": "#161b2a",
+  "surface-3": "#1b2032",
+  "text-primary": "#eff1f5",
+  "text-secondary": "#c9cdd9",
+  "text-muted": "#a2a8b9",
+  "accent": "#4d6dcb"
+ },
+ "nebula-drift": {
+  "surface-0": "#140b1b",
+  "surface-1": "#1b0f24",
+  "surface-2": "#22122d",
+  "surface-3": "#291636",
+  "text-primary": "#f3eff5",
+  "text-secondary": "#d2c9d9",
+  "text-muted": "#afa2b9",
+  "accent": "#de66c2"
+ },
+ "neon-city": {
+  "surface-0": "#140e18",
+  "surface-1": "#1b1320",
+  "surface-2": "#221828",
+  "surface-3": "#291c30",
+  "text-primary": "#f3eff5",
+  "text-secondary": "#d3c9d9",
+  "text-muted": "#b0a2b9",
+  "accent": "#f367c9"
+ },
+ "northern-lights": {
+  "surface-0": "#0f1417",
+  "surface-1": "#141a1f",
+  "surface-2": "#192127",
+  "surface-3": "#1e272e",
+  "text-primary": "#eff3f5",
+  "text-secondary": "#c9d2d9",
+  "text-muted": "#a2afb9",
+  "accent": "#54cfb3"
+ },
+ "ocean-depths": {
+  "surface-0": "#0b161b",
+  "surface-1": "#0f1d24",
+  "surface-2": "#12252d",
+  "surface-3": "#162c36",
+  "text-primary": "#eff3f5",
+  "text-secondary": "#c9d4d9",
+  "text-muted": "#a2b2b9",
+  "accent": "#56d1f7"
+ },
+ "ocean-sunset": {
+  "surface-0": "#1a0c11",
+  "surface-1": "#231017",
+  "surface-2": "#2c141d",
+  "surface-3": "#341823",
+  "text-primary": "#f5eff1",
+  "text-secondary": "#d9c9cf",
+  "text-muted": "#b9a2ab",
+  "accent": "#f27669"
+ },
+ "orion": {
+  "surface-0": "#190d17",
+  "surface-1": "#21121f",
+  "surface-2": "#291626",
+  "surface-3": "#321b2e",
+  "text-primary": "#f5eff4",
+  "text-secondary": "#d9c9d7",
+  "text-muted": "#b9a2b5",
+  "accent": "#d55072"
+ },
+ "rainforest-haze": {
+  "surface-0": "#0e1811",
+  "surface-1": "#132016",
+  "surface-2": "#18281c",
+  "surface-3": "#1d3022",
+  "text-primary": "#eff5f1",
+  "text-secondary": "#c9d9cd",
+  "text-muted": "#a2b9a8",
+  "accent": "#4dcb89"
+ },
+ "ringed-world": {
+  "surface-0": "#151115",
+  "surface-1": "#1b161d",
+  "surface-2": "#221c24",
+  "surface-3": "#29222b",
+  "text-primary": "#f4eff5",
+  "text-secondary": "#d6c9d9",
+  "text-muted": "#b5a2b9",
+  "accent": "#794dcb"
+ },
+ "rolling-meadows": {
+  "surface-0": "#0c191a",
+  "surface-1": "#102223",
+  "surface-2": "#142a2c",
+  "surface-3": "#183335",
+  "text-primary": "#eff5f5",
+  "text-secondary": "#c9d8d9",
+  "text-muted": "#a2b7b9",
+  "accent": "#4d83cc"
+ },
+ "rose-quartz": {
+  "surface-0": "#1a0c16",
+  "surface-1": "#23101e",
+  "surface-2": "#2b1425",
+  "surface-3": "#34192d",
+  "text-primary": "#f5eff4",
+  "text-secondary": "#d9c9d5",
+  "text-muted": "#b9a2b3",
+  "accent": "#da81af"
+ },
+ "savanna-sunset": {
+  "surface-0": "#1b0f0b",
+  "surface-1": "#24140f",
+  "surface-2": "#2d1912",
+  "surface-3": "#361f16",
+  "text-primary": "#f5f1ef",
+  "text-secondary": "#d9cdc9",
+  "text-muted": "#b9a8a2",
+  "accent": "#fb9749"
+ },
+ "smoke-ink": {
+  "surface-0": "#111115",
+  "surface-1": "#16171d",
+  "surface-2": "#1c1d24",
+  "surface-3": "#22232b",
+  "text-primary": "#eff0f5",
+  "text-secondary": "#c9cad9",
+  "text-muted": "#a2a4b9",
+  "accent": "#5b64cf"
+ },
+ "snowy-peaks": {
+  "surface-0": "#0d1119",
+  "surface-1": "#121721",
+  "surface-2": "#161c29",
+  "surface-3": "#1b2232",
+  "text-primary": "#eff1f5",
+  "text-secondary": "#c9ced9",
+  "text-muted": "#a2a9b9",
+  "accent": "#557cce"
+ },
+ "storm-plains": {
+  "surface-0": "#111415",
+  "surface-1": "#161a1d",
+  "surface-2": "#1c2124",
+  "surface-3": "#22272b",
+  "text-primary": "#eff3f5",
+  "text-secondary": "#c9d3d9",
+  "text-muted": "#a2b0b9",
+  "accent": "#6e88d5"
+ },
+ "sunset-haze": {
+  "surface-0": "#1b0b0b",
+  "surface-1": "#240f0f",
+  "surface-2": "#2d1312",
+  "surface-3": "#361716",
+  "text-primary": "#f5efef",
+  "text-secondary": "#d9c9c9",
+  "text-muted": "#b9a2a2",
+  "accent": "#f78e64"
+ },
+ "supernova": {
+  "surface-0": "#1a0c14",
+  "surface-1": "#23101a",
+  "surface-2": "#2c1421",
+  "surface-3": "#341827",
+  "text-primary": "#f5eff2",
+  "text-secondary": "#d9c9d2",
+  "text-muted": "#b9a2ae",
+  "accent": "#f66589"
+ },
+ "tropical-lagoon": {
+  "surface-0": "#0b171b",
+  "surface-1": "#0f1f24",
+  "surface-2": "#12272d",
+  "surface-3": "#162f36",
+  "text-primary": "#eff4f5",
+  "text-secondary": "#c9d5d9",
+  "text-muted": "#a2b3b9",
+  "accent": "#408bd9"
+ },
+ "twilight-clouds": {
+  "surface-0": "#141116",
+  "surface-1": "#1a161d",
+  "surface-2": "#211c24",
+  "surface-3": "#27212b",
+  "text-primary": "#f3eff5",
+  "text-secondary": "#d2c9d9",
+  "text-muted": "#afa2b9",
+  "accent": "#f59765"
+ },
+ "violet-storm": {
+  "surface-0": "#150b1b",
+  "surface-1": "#1d0f24",
+  "surface-2": "#24122d",
+  "surface-3": "#2b1636",
+  "text-primary": "#f3eff5",
+  "text-secondary": "#d3c9d9",
+  "text-muted": "#b1a2b9",
+  "accent": "#c562f8"
+ },
+ "volcano": {
+  "surface-0": "#1b0f0b",
+  "surface-1": "#24140f",
+  "surface-2": "#2d1912",
+  "surface-3": "#361e16",
+  "text-primary": "#f5f1ef",
+  "text-secondary": "#d9cdc9",
+  "text-muted": "#b9a8a2",
+  "accent": "#f87f34"
+ }
+}

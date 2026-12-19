@@ -1,0 +1,14 @@
+{
+  "name": "backdrops",
+  "owner": {
+    "name": "SilverArrowARS3719"
+  },
+  "plugins": [
+    {
+      "name": "backdrops",
+      "source": "./",
+      "description": "45 hand-painted backdrops for the Claude desktop app."
+    }
+  ],
+  "description": "Hand-painted backdrops for the Claude desktop app."
+}

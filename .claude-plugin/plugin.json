@@ -1,0 +1,9 @@
+{
+  "name": "backdrops",
+  "version": "1.1.0",
+  "description": "45 hand-painted backdrops for the Claude desktop app: night skies, nebulae, mountains, seas and cities. Switch with /backdrop.",
+  "author": {
+    "name": "SilverArrowARS3719"
+  },
+  "repository": "https://github.com/SilverArrowARS3719/Backdrop-Plugin"
+}
