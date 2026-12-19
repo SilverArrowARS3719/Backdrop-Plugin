@@ -260,11 +260,11 @@ def ui_palette(paints):
     wx = sum(math.cos(h * math.tau) * s * (1 - abs(2 * l - 1)) for h, l, s in hls)
     wy = sum(math.sin(h * math.tau) * s * (1 - abs(2 * l - 1)) for h, l, s in hls)
     hue = (math.atan2(wy, wx) / math.tau) % 1
-    sat = min(.42, max(.12, math.hypot(wx, wy) / len(hls) * 2.2))
+    sat = min(.55, max(.22, math.hypot(wx, wy) / len(hls) * 3))  # strong enough to read as the painting's colour, not black
     tone = lambda l, s_=sat: hexc(tuple(v * 255 for v in colorsys.hls_to_rgb(hue, l, s_)))
     h, l, s_ = max(hls, key=lambda q: q[2] * (1 - abs(2 * q[1] - 1)) * (q[1] > .25))
     accent = hexc(tuple(v * 255 for v in colorsys.hls_to_rgb(h, min(.68, max(.55, l)), max(.55, s_))))
-    return {'surface-0': tone(.075), 'surface-1': tone(.1), 'surface-2': tone(.125), 'surface-3': tone(.15),
+    return {'surface-0': tone(.13), 'surface-1': tone(.16), 'surface-2': tone(.19), 'surface-3': tone(.21),
             'text-primary': tone(.95, .25), 'text-secondary': tone(.82, .18), 'text-muted': tone(.68, .14), 'accent': accent}
 
 
