@@ -63,8 +63,9 @@ const show = async ($: EngineInterface, scene: string, mode: Mode) => {
   try {
     const set = await $.theme.set(look)
     return set.isDrawn ? undefined : set.reason
-  } catch {
-    return 'This window draws no backdrop.' // a session with nothing to draw on, such as claude -p
+  } catch (err) {
+    // Usually a session with nothing to draw on, such as claude -p; say what the app said either way.
+    return `The app refused the backdrop: ${err instanceof Error ? err.message : String(err)}`
   }
 }
 
