@@ -5,6 +5,8 @@ Follow the section for the tool you are running in. If you are not sure which, a
 Every route uses the same 45 hand-painted backdrops. Their names are the files in `images/`, such as
 `alpine-dawn`, `volcano` or `neon-city`; a contact sheet of all of them is `previews/_all.png`.
 
+If anything goes wrong, follow [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
+
 Do these things in every route:
 - Ask the user which backdrop they want first (show them `previews/_all.png` if you can), or use `alpine-dawn`.
 - Tell the user what you changed and how to undo it.

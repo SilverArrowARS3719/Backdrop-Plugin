@@ -12,7 +12,7 @@ Give your AI agent this link and say **"install this"**:
 https://github.com/SilverArrowARS3719/Backdrop-Plugin
 ```
 
-It follows [INSTALL.md](INSTALL.md), which has a route for each tool (see [Where it works](#where-it-works)).
+It follows [INSTALL.md](INSTALL.md), which has a route for each tool (see [Where it works](#where-it-works)). Problems? See [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
 
 ### In Claude Code
 
