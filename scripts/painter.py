@@ -206,11 +206,14 @@ def paint(ref, flow, seed, passes, stars=(), paints=56, budget_chars=96_000, sta
             f'<feColorMatrix values="0 0 0 0 1 0 0 0 0 .96 0 0 0 0 .9 0 0 0 .5 0"/></filter>'
             # the bottom edge fades into the app's own page colour, so the band around the message box,
             # which the app paints flat in that colour, meets the painting with no seam
+            # Solid from y=880 down, so it still shows where a wide box crops the bottom off (Windows draws the
+            # backdrop in the chat area alone, often 2.4:1, which hides up to 17% of the bottom if centred).
             f'<linearGradient id="fd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{edge}" stop-opacity="0"/>'
-            f'<stop offset=".55" stop-color="{edge}" stop-opacity=".75"/><stop offset="1" stop-color="{edge}"/></linearGradient></defs>'
+            f'<stop offset=".45" stop-color="{edge}" stop-opacity=".7"/><stop offset=".67" stop-color="{edge}"/>'
+            f'<stop offset="1" stop-color="{edge}"/></linearGradient></defs>'
             f'<rect width="{W}" height="{H}" fill="url(#u)"/>'
             f'<g fill="none" stroke-linecap="round" stroke-linejoin="round">{"".join(out)}</g>{dots}'
-            f'<rect y="{H * .72:.0f}" width="{W}" height="{H * .28:.0f}" fill="url(#fd)"/>'
+            f'<rect y="{H * .64:.0f}" width="{W}" height="{H * .36:.0f}" fill="url(#fd)"/>'
             f'<rect width="{W}" height="{H}" filter="url(#cv)" opacity=".07"/></svg>\n')
 
 

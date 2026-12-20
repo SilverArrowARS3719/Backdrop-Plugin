@@ -65,7 +65,9 @@ const show = async ($: EngineInterface, scene: string, mode: Mode) => {
     return set.isDrawn ? undefined : set.reason
   } catch (err) {
     // Usually a session with nothing to draw on, such as claude -p; say what the app said either way.
-    return `The app refused the backdrop: ${err instanceof Error ? err.message : String(err)}`
+    const why = err instanceof Error ? err.message : String(err)
+    if (why.includes('$.theme')) return 'Nothing to draw on here: backdrops show in the Claude desktop app, not a terminal.'
+    return `The app refused the backdrop: ${why}`
   }
 }
 

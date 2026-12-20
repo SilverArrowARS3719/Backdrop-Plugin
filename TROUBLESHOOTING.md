@@ -14,7 +14,9 @@ The sections up to "Editors and terminals" are about the Claude Code plugin.
 2. **Fully quit and reopen the Claude app.** Closing the window is not enough.
    - Mac: Cmd + Q.
    - Windows: right-click Claude in the system tray (the `^` arrow) and choose Quit, or end it in Task Manager.
-3. **Start a new chat, send any message**, then type `/backdrop` on its own line. Its reply names the current backdrop, and if the app refuses one, `/backdrop next` says why.
+3. **Start a new chat, send any message**, then type `/backdrop` on its own line. Its first words are the version
+   running, such as `Backdrops 1.2.3`: if that is older than this repo's, the app is still on the old copy, so repeat
+   steps 1 and 2. The reply also names the current backdrop, and if the app refuses one, `/backdrop next` says why.
 
 If `claude` isn't recognised (common in Git Bash on Windows), the desktop app has its own copy: search for
 `claude.exe` under `%APPDATA%` and `%LOCALAPPDATA%` and run it by its full path.
@@ -26,7 +28,8 @@ If `claude` isn't recognised (common in Git Bash on Windows), the desktop app ha
 | Empty new chat shows colours only, no painting | Normal. The app runs no plugin code until a chat starts. Send a message. |
 | Only a colour, no painting, in a started chat | Do the three steps above. Then try `/backdrop still`. If that works and live doesn't, report it (see below). |
 | "The app refused the backdrop: ... 100,000 characters" | Old version (before 1.1.2). Update. |
-| "The app refused the backdrop: ... `$.theme`" | This session has no window to draw on (terminal or `claude -p`). Use a chat in the desktop app. |
+| "Nothing to draw on here" | This session has no window (terminal or `claude -p`). Use a chat in the desktop app. |
+| Hard line between the painting and the message box (Windows) | Windows draws the painting above the message box only. From 1.2.0 each painting fades into the box's colour; check the version with `/backdrop`, then update and restart. |
 | Sidebar or message box looks black | Update (1.1.3 made the colours richer). The message box always keeps the app's own style. |
 | Windows: painting only behind the chat, not the sidebar or edges | The Windows app decides where a backdrop is drawn. A plugin can't change it. Say so. |
 | Painting and colours don't match in an older chat | Send one message in that chat; it catches up with the latest pick. |
