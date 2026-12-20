@@ -193,7 +193,8 @@ def paint(ref, flow, seed, passes, stars=(), paints=56, budget_chars=96_000, sta
         sets.setdefault((i % 3, sz > 1.6), []).append(f'M{x:.0f} {y:.0f}h0')
     dots = ''.join(f'<path class="t{t}" stroke="{star_color}" stroke-linecap="round" stroke-width="{3.4 if big else 1.8}" '
                    f'opacity="{.95 if big else .7}" d="{"".join(ds)}"/>' for (t, big), ds in sets.items())
-    paint.palette = ui_palette(cents)
+    paint.palette = ui_palette(cents, ref)
+    edge = paint.palette['surface-0']
     paint.ground = still_ground(ref, strokes, paint.kept, stars, star_color, seed)
     col = [ref(800, y) for y in (0, 200, 400, 600, 800, 1000)]
     stops = ''.join(f'<stop offset="{i / 5}" stop-color="{hex3(c, lambda: .5)}"/>' for i, c in enumerate(col))
@@ -202,9 +203,14 @@ def paint(ref, flow, seed, passes, stars=(), paints=56, budget_chars=96_000, sta
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" preserveAspectRatio="xMidYMid slice">'
             f'<style>{css}</style><defs><linearGradient id="u" x1="0" y1="0" x2="0" y2="1">{stops}</linearGradient>'
             f'<filter id="cv"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" stitchTiles="stitch"/>'
-            f'<feColorMatrix values="0 0 0 0 1 0 0 0 0 .96 0 0 0 0 .9 0 0 0 .5 0"/></filter></defs>'
+            f'<feColorMatrix values="0 0 0 0 1 0 0 0 0 .96 0 0 0 0 .9 0 0 0 .5 0"/></filter>'
+            # the bottom edge fades into the app's own page colour, so the band around the message box,
+            # which the app paints flat in that colour, meets the painting with no seam
+            f'<linearGradient id="fd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{edge}" stop-opacity="0"/>'
+            f'<stop offset=".55" stop-color="{edge}" stop-opacity=".75"/><stop offset="1" stop-color="{edge}"/></linearGradient></defs>'
             f'<rect width="{W}" height="{H}" fill="url(#u)"/>'
             f'<g fill="none" stroke-linecap="round" stroke-linejoin="round">{"".join(out)}</g>{dots}'
+            f'<rect y="{H * .8:.0f}" width="{W}" height="{H * .2:.0f}" fill="url(#fd)"/>'
             f'<rect width="{W}" height="{H}" filter="url(#cv)" opacity=".07"/></svg>\n')
 
 
@@ -251,20 +257,19 @@ def _ground(ref, strokes, kept, stars, star_color, seed, scale, keep):
     return {'viewBox': [256, 160], 'paths': paths}
 
 
-def ui_palette(paints):
-    """The app's own colours to go with a painting: dark surfaces tinted with its main hue, and its
-    most vivid colour as the accent. Unlike the painting, these also show on an empty new chat."""
+def ui_palette(paints, ref):
+    """The app's own colours to go with a painting. The page and the band around the message box take
+    the colour of the painting's bottom edge, which they sit against, so there is no visible seam; the
+    accent is the painting's most vivid colour. Unlike the painting, these also show on an empty new chat."""
     import colorsys
+    edge = [ref(x, y) for x in range(20, W, 40) for y in range(int(H * .9), H, 10)]
+    hue, l, sat = colorsys.rgb_to_hls(*(sum(c[i] for c in edge) / len(edge) / 255 for i in range(3)))
+    l, sat = min(.17, max(.07, l)), min(.6, sat)  # dark enough for light text to read on it
+    tone = lambda l_, s_=sat: hexc(tuple(v * 255 for v in colorsys.hls_to_rgb(hue, l_, s_)))
     hls = [colorsys.rgb_to_hls(*(v / 255 for v in c)) for c in paints]
-    # main hue: the average of the paints' hues, weighted by how coloured each one is
-    wx = sum(math.cos(h * math.tau) * s * (1 - abs(2 * l - 1)) for h, l, s in hls)
-    wy = sum(math.sin(h * math.tau) * s * (1 - abs(2 * l - 1)) for h, l, s in hls)
-    hue = (math.atan2(wy, wx) / math.tau) % 1
-    sat = min(.55, max(.22, math.hypot(wx, wy) / len(hls) * 3))  # strong enough to read as the painting's colour, not black
-    tone = lambda l, s_=sat: hexc(tuple(v * 255 for v in colorsys.hls_to_rgb(hue, l, s_)))
-    h, l, s_ = max(hls, key=lambda q: q[2] * (1 - abs(2 * q[1] - 1)) * (q[1] > .25))
-    accent = hexc(tuple(v * 255 for v in colorsys.hls_to_rgb(h, min(.68, max(.55, l)), max(.55, s_))))
-    return {'surface-0': tone(.13), 'surface-1': tone(.16), 'surface-2': tone(.19), 'surface-3': tone(.21),
+    h, al, s_ = max(hls, key=lambda q: q[2] * (1 - abs(2 * q[1] - 1)) * (q[1] > .25))
+    accent = hexc(tuple(v * 255 for v in colorsys.hls_to_rgb(h, min(.68, max(.55, al)), max(.55, s_))))
+    return {'surface-0': tone(l), 'surface-1': tone(l), 'surface-2': tone(l + .03), 'surface-3': tone(l + .05),
             'text-primary': tone(.95, .25), 'text-secondary': tone(.82, .18), 'text-muted': tone(.68, .14), 'accent': accent}
 
 
