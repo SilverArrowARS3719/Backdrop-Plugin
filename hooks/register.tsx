@@ -120,7 +120,13 @@ export const register: Register = on => {
     if (current === undefined) return { text: `No paintings found in ${dir($)}.` }
 
     if (arg === '' || arg === 'list' || arg === 'help') {
-      return { text: `Now: ${label(current)} (${isOff ? 'off' : mode})\n${help(names)}` }
+      let version = '?'
+      try {
+        version = JSON.parse(await $.fs.read(`${$.plugin.root}/.claude-plugin/plugin.json`)).version
+      } catch {
+        // shown as ?
+      }
+      return { text: `Backdrops ${version}. Now: ${label(current)} (${isOff ? 'off' : mode})\n${help(names)}` }
     }
     if (arg === 'off') {
       await $.store.set('off', true)

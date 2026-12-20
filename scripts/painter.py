@@ -200,7 +200,7 @@ def paint(ref, flow, seed, passes, stars=(), paints=56, budget_chars=96_000, sta
     stops = ''.join(f'<stop offset="{i / 5}" stop-color="{hex3(c, lambda: .5)}"/>' for i, c in enumerate(col))
     css = ('.t0{animation:tw 7s ease-in-out infinite}.t1{animation:tw 11s ease-in-out infinite 2s}'
            '.t2{animation:tw 9s ease-in-out infinite 4s}@keyframes tw{50%{opacity:.25}}')
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" preserveAspectRatio="xMidYMid slice">'
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" preserveAspectRatio="xMidYMax slice">'
             f'<style>{css}</style><defs><linearGradient id="u" x1="0" y1="0" x2="0" y2="1">{stops}</linearGradient>'
             f'<filter id="cv"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" stitchTiles="stitch"/>'
             f'<feColorMatrix values="0 0 0 0 1 0 0 0 0 .96 0 0 0 0 .9 0 0 0 .5 0"/></filter>'
@@ -210,7 +210,7 @@ def paint(ref, flow, seed, passes, stars=(), paints=56, budget_chars=96_000, sta
             f'<stop offset=".55" stop-color="{edge}" stop-opacity=".75"/><stop offset="1" stop-color="{edge}"/></linearGradient></defs>'
             f'<rect width="{W}" height="{H}" fill="url(#u)"/>'
             f'<g fill="none" stroke-linecap="round" stroke-linejoin="round">{"".join(out)}</g>{dots}'
-            f'<rect y="{H * .8:.0f}" width="{W}" height="{H * .2:.0f}" fill="url(#fd)"/>'
+            f'<rect y="{H * .72:.0f}" width="{W}" height="{H * .28:.0f}" fill="url(#fd)"/>'
             f'<rect width="{W}" height="{H}" filter="url(#cv)" opacity=".07"/></svg>\n')
 
 

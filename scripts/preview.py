@@ -22,7 +22,7 @@ with tempfile.TemporaryDirectory() as tmp:
     for svg in sorted(src.glob('*.svg')):
         # qlmanage draws a square: fit the whole 16:10 scene in it, then crop the bars off.
         fitted = pathlib.Path(tmp) / svg.name
-        fitted.write_text(svg.read_text(encoding='utf-8').replace('xMidYMid slice', 'xMidYMid meet', 1), encoding='utf-8')
+        fitted.write_text(svg.read_text(encoding='utf-8').replace('xMidYMax slice', 'xMidYMid meet', 1), encoding='utf-8')
         subprocess.run(['qlmanage', '-t', '-s', '1600', '-o', tmp, str(fitted)], check=True, capture_output=True)
         png = pathlib.Path(tmp) / f'{svg.name}.png'
         if png.exists():
