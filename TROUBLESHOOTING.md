@@ -29,6 +29,7 @@ If `claude` isn't recognised (common in Git Bash on Windows), the desktop app ha
 | Only a colour, no painting, in a started chat | Do the three steps above. Then try `/backdrop still`. If that works and live doesn't, report it (see below). |
 | "The app refused the backdrop: ... 100,000 characters" | Old version (before 1.1.2). Update. |
 | "Nothing to draw on here" | This session has no window (terminal or `claude -p`). Use a chat in the desktop app. |
+| Solid block around the message box, solid sidebar (painting doesn't show through, unlike on a Mac) | The OS asks for reduced transparency, and the Claude app then makes its panels solid. Windows: Settings → Accessibility → Visual effects → **Transparency effects** on (also Settings → Personalization → Colors), and **Contrast themes** set to None. Mac: System Settings → Accessibility → Display → **Reduce transparency** off, **Increase contrast** off. Then fully restart Claude. A PC with no working graphics acceleration can also force solid panels. |
 | Hard line between the painting and the message box (Windows) | Windows draws the painting above the message box only. From 1.2.0 each painting fades into the box's colour; check the version with `/backdrop`, then update and restart. |
 | Sidebar or message box looks black | Update (1.1.3 made the colours richer). The message box always keeps the app's own style. |
 | Windows: painting only behind the chat, not the sidebar or edges | The Windows app decides where a backdrop is drawn. A plugin can't change it. Say so. |
